@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#030407" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="DROP · טיפה — קפסולות אנושיות בזמן אמת. בלי פרופילים, בלי עוקבים, רק רגעים אמיתיים." />
+  <meta property="og:title" content="DROP · טיפה" />
+  <meta property="og:description" content="פתח קפסולה אנושית מוארת מזר שער איתך עכשיו, או שחרר משפט אחד לשמיים." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://es100e100-design.github.io/" />
+  <meta property="og:image" content="https://es100e100-design.github.io/og-preview.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://es100e100-design.github.io/" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>DROP · טיפה — רגעים אנושיים בזמן אמת</title>
+  <script src="./config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script>
+  <style>
+    :root {
+      --bg-0: #030407;
+      --glass-bg: rgba(255, 255, 255, 0.068);
+      --glass-bg-hover: rgba(255, 255, 255, 0.12);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-rim: rgba(255, 255, 255, 0.34);
+      --text-1: #f8f9fd;
+      --text-2: #a4aec7;
+      --text-3: #6c7693;
+      --gold: #f5b963;
+      --indigo: #7c7cff;
+      --cyan: #22d3ee;
+      --rose: #fb7185;
+      --emerald: #34d399;
+      --radius-xl: 30px;
+      --radius-lg: 20px;
+      --radius-md: 15px;
+      --radius-pill: 999px;
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Heebo", "Inter", Roboto, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg-0);
+      color: var(--text-1);
+      font-family: var(--font);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .aura-layer { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .aura {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.27;
+    }
+    .aura-a { width: 390px; height: 390px; top: -120px; right: -90px; background: radial-gradient(circle, var(--indigo), transparent 70%); }
+    .aura-b { width: 350px; height: 350px; bottom: 40px; left: -110px; background: radial-gradient(circle, var(--gold), transparent 70%); }
+
+    #fxCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
+
+    .lg-surface {
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      box-shadow: 0 20px 54px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.26), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+    }
+    .lg-btn {
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(12px) saturate(145%);
+      -webkit-backdrop-filter: blur(12px) saturate(145%);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+      transition: transform 0.22s var(--spring), background 0.2s ease, border-color 0.2s ease, box-shadow 0.22s ease;
+    }
+    .lg-btn:active { transform: scale(0.935); }
+    .lg-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .tap-ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0) 70%);
+      transform: scale(0);
+      animation: rippleOut 0.55s var(--ease-apple) forwards;
+      pointer-events: none;
+    }
+    @keyframes rippleOut { to { transform: scale(3.2); opacity: 0; } }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 440px;
+      min-height: 100svh;
+      margin: 0 auto;
+      padding: max(12px, env(safe-area-inset-top)) 15px 108px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px; }
+    .brand { display: flex; align-items: center; gap: 9px; }
+    .drop-logo {
+      width: 34px; height: 34px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 30% 24%, #ffffff, #f5b963 44%, #7c7cff 100%);
+      box-shadow: 0 6px 22px rgba(245, 185, 99, 0.34), inset 0 1px 1px rgba(255,255,255,0.75);
+      display: grid; place-items: center; font-size: 16px;
+    }
+    .brand-title { font-size: 16px; font-weight: 900; letter-spacing: 0.3px; line-height: 1.1; }
+    .brand-sub { font-size: 11px; color: var(--text-2); display: flex; align-items: center; gap: 5px; }
+    .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 9px var(--emerald); animation: breathe 2.2s infinite ease-in-out; }
+    .live-dot.warn { background: var(--gold); box-shadow: 0 0 9px var(--gold); }
+    @keyframes breathe { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.42; transform: scale(0.78); } }
+
+    .top-right { display: flex; align-items: center; gap: 6px; }
+    .stat-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 12px; border-radius: var(--radius-pill);
+      background: rgba(245, 185, 99, 0.14); border: 1px solid rgba(245, 185, 99, 0.42);
+      color: #fde68a; font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums;
+      transition: transform 0.32s var(--spring), box-shadow 0.3s ease;
+    }
+    .stat-pill.pop { transform: scale(1.22); box-shadow: 0 0 22px rgba(245, 185, 99, 0.52); }
+    .icon-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid var(--glass-border); background: var(--glass-bg);
+      color: var(--text-2); display: grid; place-items: center; cursor: pointer;
+    }
+    .icon-btn:hover { background: var(--glass-bg-hover); color: var(--text-1); border-color: var(--glass-rim); }
+
+    .incoming-pulse {
+      position: fixed; top: max(14px, env(safe-area-inset-top)); left: 50%;
+      transform: translateX(-50%) translateY(-28px) scale(0.94);
+      z-index: 85; padding: 10px 18px; border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, rgba(245, 185, 99, 0.95), rgba(251, 113, 133, 0.95));
+      border: 1px solid rgba(255, 255, 255, 0.48); color: #08090e;
+      font-size: 13px; font-weight: 900;
+      box-shadow: 0 16px 40px rgba(245, 185, 99, 0.42), inset 0 1px 0 rgba(255,255,255,0.6);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.24s ease, transform 0.36s var(--spring);
+      max-width: calc(100vw - 28px); text-align: center;
+    }
+    .incoming-pulse.show { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+
+    #dropStage.no-anim *, #myDropsContainer.no-anim * { animation: none !important; }
+    .view { display: none; flex-direction: column; gap: 12px; flex: 1; }
+    .view.active { display: flex; animation: viewIn 0.28s var(--ease-apple); }
+    .stage-wrap { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: min(465px, calc(100svh - 215px)); }
+
+    @keyframes orbFloat { 0%, 100% { transform: translateY(0px) scale(1); } 50% { transform: translateY(-10px) scale(1.025); } }
+    @keyframes spinSheen { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes ringPulse { 0% { transform: scale(0.92); opacity: 0.5; } 100% { transform: scale(1.36); opacity: 0; } }
+    @keyframes shockwave { 0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0.95; } 100% { transform: translate(-50%, -50%) scale(3.4); opacity: 0; } }
+    @keyframes cardEnter { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes viewIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes bloomOpen { 0% { opacity: 0; transform: scale(0.94) translateY(8px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+    @keyframes staggerUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes floatAway { 0% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-70px) scale(0.92); } }
+
+    .sealed-card {
+      border-radius: var(--radius-xl); padding: 28px 20px 26px;
+      background: linear-gradient(165deg, rgba(28, 34, 54, 0.74), rgba(10, 13, 22, 0.9));
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px;
+      cursor: pointer; user-select: none; animation: cardEnter 0.34s var(--ease-apple);
+      min-height: min(445px, calc(100svh - 225px)); justify-content: center;
+      transition: transform 0.24s var(--spring), border-color 0.25s ease;
+    }
+    .sealed-card:hover { border-color: rgba(255, 255, 255, 0.26); }
+    .sealed-card:active { transform: scale(0.955); }
+    .sealed-card.rare {
+      border-color: rgba(245, 185, 99, 0.58);
+      box-shadow: 0 0 0 1px rgba(245, 185, 99, 0.24), 0 28px 70px rgba(245, 185, 99, 0.18), inset 0 1px 0 rgba(255,255,255,0.3);
+    }
+
+    .stranger-meta {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 13px;
+      border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.065);
+      border: 1px solid rgba(255, 255, 255, 0.12); font-size: 12px; font-weight: 700; color: var(--text-2);
+    }
+    .rare-tag {
+      padding: 4px 12px; border-radius: var(--radius-pill);
+      background: rgba(245, 185, 99, 0.18); border: 1px solid rgba(245, 185, 99, 0.52);
+      color: #fde68a; font-size: 11.5px; font-weight: 900;
+    }
+
+    .orb-stage { position: relative; width: 164px; height: 164px; display: grid; place-items: center; }
+    .orb-ring { position: absolute; inset: 8px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.22); animation: ringPulse 2.6s infinite var(--ease-apple); }
+    .orb-ring.r2 { animation-delay: 1.3s; }
+    .capsule-orb {
+      position: relative; width: 146px; height: 146px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 26%, rgba(255,255,255,0.62), var(--orb-color, #7c7cff) 45%, rgba(9,11,20,0.9) 100%);
+      box-shadow: 0 0 60px var(--orb-glow, rgba(124,124,255,0.48)), inset 0 3px 16px rgba(255,255,255,0.62), inset 0 -10px 22px rgba(0,0,0,0.48);
+      display: grid; place-items: center; animation: orbFloat 3.4s infinite ease-in-out; overflow: hidden;
+    }
+    .capsule-orb::before {
+      content: ""; position: absolute; inset: -40%;
+      background: conic-gradient(from 0deg, transparent 0deg, rgba(255,255,255,0.34) 45deg, transparent 110deg);
+      animation: spinSheen 6s linear infinite; pointer-events: none;
+    }
+    .capsule-emoji { position: relative; z-index: 1; font-size: 44px; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.48)); }
+    .shock-ring {
+      position: fixed; width: 120px; height: 120px; border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.72); pointer-events: none; z-index: 55;
+      animation: shockwave 0.55s var(--ease-apple) forwards;
+    }
+
+    .sealed-cta { font-size: 17.5px; font-weight: 900; letter-spacing: -0.2px; }
+    .sealed-hint { font-size: 12.5px; color: var(--text-2); margin-top: -10px; }
+
+    .opened-card {
+      border-radius: var(--radius-xl); padding: 20px 18px 18px;
+      background: linear-gradient(165deg, rgba(28, 34, 54, 0.86), rgba(10, 13, 22, 0.95));
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: flex; flex-direction: column; gap: 14px;
+      animation: bloomOpen 0.34s var(--ease-apple);
+      min-height: min(445px, calc(100svh - 225px));
+      touch-action: pan-x; will-change: transform, opacity;
+    }
+    .opened-card.rare { border-color: rgba(245, 185, 99, 0.6); }
+
+    .stagger-1 { animation: staggerUp 0.32s var(--ease-apple) 0.04s both; }
+    .stagger-2 { animation: staggerUp 0.32s var(--ease-apple) 0.1s both; }
+    .stagger-3 { animation: staggerUp 0.32s var(--ease-apple) 0.16s both; }
+    .stagger-4 { animation: staggerUp 0.32s var(--ease-apple) 0.22s both; }
+
+    .opened-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .vibe-badge {
+      padding: 5px 11px; border-radius: var(--radius-pill);
+      font-size: 11.5px; font-weight: 800;
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); color: var(--text-1);
+    }
+
+    .drop-text { margin: 2px 0; font-size: 22.5px; line-height: 1.42; font-weight: 800; letter-spacing: -0.3px; }
+    .sync-line { font-size: 12.5px; font-weight: 700; color: var(--cyan); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+
+    .pulse-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .pulse-btn {
+      padding: 13px 12px; border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 255, 255, 0.15); background: rgba(255, 255, 255, 0.06);
+      color: var(--text-1); font-family: inherit; font-size: 14.5px; font-weight: 800;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px;
+    }
+    .pulse-btn.felt { background: rgba(251, 113, 133, 0.26); border-color: rgba(251, 113, 133, 0.78); color: #ffe4e6; box-shadow: 0 10px 26px rgba(251, 113, 133, 0.28), inset 0 1px 0 rgba(255,255,255,0.34); }
+    .pulse-btn.same { background: rgba(34, 211, 238, 0.22); border-color: rgba(34, 211, 238, 0.72); color: #cffafe; box-shadow: 0 10px 26px rgba(34, 211, 238, 0.24), inset 0 1px 0 rgba(255,255,255,0.34); }
+
+    .whisper-strip { display: flex; flex-wrap: wrap; gap: 6px; }
+    .whisper-chip {
+      padding: 7px 11px; border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.055);
+      color: var(--text-2); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .whisper-chip:hover { background: rgba(245, 185, 99, 0.17); color: #fde68a; border-color: rgba(245, 185, 99, 0.48); }
+    .whisper-chip.sent { background: rgba(52, 211, 153, 0.22); border-color: rgba(52, 211, 153, 0.62); color: #a7f3d0; }
+
+    .next-btn {
+      width: 100%; padding: 15px 18px; border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: linear-gradient(135deg, #f5b963, #7c7cff); color: #07080d;
+      font-family: inherit; font-size: 16px; font-weight: 900; cursor: pointer;
+      box-shadow: 0 12px 32px rgba(124, 124, 255, 0.36), inset 0 1px 0 rgba(255,255,255,0.55);
+    }
+    .swipe-hint { text-align: center; font-size: 11px; color: var(--text-3); margin-top: -6px; }
+
+    .my-drop-card {
+      padding: 16px; border-radius: var(--radius-lg);
+      background: rgba(20, 25, 40, 0.8); border: 1px solid var(--glass-border);
+      display: flex; flex-direction: column; gap: 9px; animation: cardEnter 0.28s var(--ease-apple);
+    }
+    .my-drop-text { font-size: 16px; font-weight: 800; line-height: 1.42; }
+    .my-drop-stats { display: flex; flex-wrap: wrap; gap: 7px; font-size: 12px; color: var(--text-2); }
+    .mini-tag { padding: 4px 10px; border-radius: 99px; background: rgba(255, 255, 255, 0.065); border: 1px solid rgba(255, 255, 255, 0.11); font-weight: 700; }
+    .whisper-received { padding: 9px 12px; border-radius: 13px; background: rgba(245, 185, 99, 0.12); border: 1px solid rgba(245, 185, 99, 0.34); font-size: 12.5px; color: #fde68a; font-weight: 700; }
+
+    .compose-card {
+      padding: 20px 18px; border-radius: var(--radius-xl);
+      background: linear-gradient(165deg, rgba(28, 34, 54, 0.84), rgba(10, 13, 22, 0.94));
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex; flex-direction: column; gap: 13px;
+    }
+    .compose-card.launching { animation: floatAway 0.45s var(--ease-apple) forwards; }
+    .drop-textarea, .text-input {
+      width: 100%; padding: 13px 14px; border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 255, 255, 0.15); background: rgba(7, 9, 16, 0.74);
+      color: var(--text-1); font-family: inherit; font-size: 16px; font-weight: 700;
+      line-height: 1.45; outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .drop-textarea { min-height: 104px; resize: none; }
+    .drop-textarea:focus, .text-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(245, 185, 99, 0.16); }
+    .vibe-picker { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .vibe-opt {
+      padding: 11px 12px; border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.05);
+      color: var(--text-2); font-family: inherit; font-size: 13px; font-weight: 800;
+      cursor: pointer; display: flex; align-items: center; gap: 7px;
+    }
+    .vibe-opt.selected { background: rgba(245, 185, 99, 0.2); border-color: var(--gold); color: var(--text-1); box-shadow: 0 6px 20px rgba(245, 185, 99, 0.2), inset 0 1px 0 rgba(255,255,255,0.34); }
+
+    .dock-wrap {
+      position: fixed; bottom: max(13px, env(safe-area-inset-bottom)); left: 50%;
+      transform: translateX(-50%); width: min(356px, calc(100vw - 24px)); z-index: 40;
+    }
+    .liquid-dock {
+      position: relative; display: flex; align-items: center; padding: 5px;
+      border-radius: var(--radius-pill); background: rgba(17, 21, 34, 0.74);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.74), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%);
+      touch-action: pan-y; user-select: none;
+    }
+    .dock-pill {
+      position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 10px) / 3);
+      border-radius: var(--radius-pill);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.09));
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+      transition: transform 0.38s var(--spring), width 0.38s var(--spring); pointer-events: none; will-change: transform;
+    }
+    .dock-pill.dragging { transition: none; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 18px rgba(255, 255, 255, 0.14), inset 0 1px 2px rgba(255, 255, 255, 0.7); }
+    .dock-btn {
+      position: relative; z-index: 1; flex: 1; min-width: 0; padding: 10px 4px;
+      border: none; background: transparent; color: var(--text-2);
+      font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+      transition: color 0.2s ease;
+    }
+    .dock-btn.active { color: var(--text-1); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 75; background: rgba(3, 4, 8, 0.74);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      display: none; align-items: flex-end; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    @media (min-width: 520px) { .modal-backdrop { align-items: center; } }
+    .modal-sheet {
+      width: 100%; max-width: 396px; border-radius: 26px;
+      background: rgba(19, 23, 36, 0.94); border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 20px 18px; display: flex; flex-direction: column; gap: 12px;
+      animation: cardEnter 0.24s var(--ease-apple);
+    }
+    .muted-note { font-size: 12.5px; line-height: 1.52; color: var(--text-2); margin: 0; }
+    .code-box {
+      padding: 11px 12px; border-radius: 12px; background: rgba(0,0,0,0.45);
+      border: 1px solid rgba(255,255,255,0.1); font-family: ui-monospace, monospace;
+      font-size: 11.5px; color: #fde68a; direction: ltr; text-align: left; overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+  <div class="aura-layer" aria-hidden="true">
+    <div class="aura aura-a" id="auraA"></div>
+    <div class="aura aura-b" id="auraB"></div>
+  </div>
+  <div class="incoming-pulse" id="incomingPulse" role="status" aria-live="polite"></div>
+
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="drop-logo">💧</div>
+        <div>
+          <div class="brand-title">DROP · טיפה</div>
+          <div class="brand-sub"><span class="live-dot" id="connDot"></span><span id="connText">מתחבר...</span></div>
+        </div>
+      </div>
+      <div class="top-right">
+        <div class="stat-pill" id="openedPill" title="טיפות שפתחת">✨ <span id="openedCount">0</span></div>
+        <button type="button" class="icon-btn lg-btn" id="soundBtn" title="צליל" aria-label="צליל">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        </button>
+        <button type="button" class="icon-btn lg-btn" id="infoBtn" title="מידע" aria-label="מידע">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="view active" id="view-drops" aria-label="טיפות">
+      <div class="stage-wrap" id="dropStage"></div>
+    </section>
+
+    <section class="view" id="view-mine" aria-label="הטיפות שלי">
+      <div id="myDropsContainer" style="display:flex;flex-direction:column;gap:11px;"></div>
+    </section>
+
+    <section class="view" id="view-compose" aria-label="זרוק טיפה">
+      <div class="compose-card lg-surface" id="composeCard">
+        <div>
+          <h2 style="margin:0 0 4px;font-size:20px;font-weight:900;">מה יושב לך על הלב ברגע הזה?</h2>
+          <p class="muted-note">משפט אחד אנונימי. אנשים שערים עכשיו יפתחו את הטיפה שלך וישלחו לך דופק חוזר.</p>
+        </div>
+        <textarea id="dropInput" class="drop-textarea" maxlength="125" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="למשל: עומד במרפסת עם קפה ב-2 בלילה ומבין ש..."></textarea>
+        <input type="text" id="cityInput" class="text-input" maxlength="20" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="עיר (אופציונלי, למשל: תל אביב)" style="font-size:14px;padding:10px 13px;" />
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-3);">
+          <span>בחר את התדר של הרגע:</span>
+          <span id="charCount">0/125</span>
+        </div>
+        <div class="vibe-picker" id="vibePicker">
+          <button type="button" class="vibe-opt lg-btn selected" data-vibe="night">🌙 מחשבת לילה</button>
+          <button type="button" class="vibe-opt lg-btn" data-vibe="win">✨ ניצחון קטן</button>
+          <button type="button" class="vibe-opt lg-btn" data-vibe="heart">❤️ לב פתוח</button>
+          <button type="button" class="vibe-opt lg-btn" data-vibe="rare">🔥 נעלם אחרי 10 פתיחות</button>
+        </div>
+        <button type="button" class="next-btn lg-btn" id="releaseDropBtn">שחרר טיפה לשמיים 💧</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="dock-wrap" aria-label="ניווט ראשי">
+    <div class="liquid-dock" id="liquidDock">
+      <div class="dock-pill" id="dockPill"></div>
+      <button type="button" class="dock-btn active" data-tab="drops"><span>💧</span><span>טיפות</span></button>
+      <button type="button" class="dock-btn" data-tab="mine"><span>✨</span><span>שלי</span></button>
+      <button type="button" class="dock-btn" data-tab="compose"><span>＋</span><span>זרוק טיפה</span></button>
+    </div>
+  </nav>
+
+  <div class="modal-backdrop" id="whisperModal" role="dialog" aria-modal="true" aria-labelledby="whisperModalTitle">
+    <div class="modal-sheet lg-surface">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <h3 style="margin:0;font-size:16px;font-weight:900;" id="whisperModalTitle">שלח לחישה אישית</h3>
+        <button type="button" class="icon-btn lg-btn" id="closeWhisperBtn" aria-label="סגור">✕</button>
+      </div>
+      <input type="text" id="customWhisperInput" class="text-input" maxlength="65" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="מילה או משפט קצר שיעשה לו טוב..." />
+      <button type="button" class="next-btn lg-btn" id="sendCustomWhisperBtn">שלח לזר ✨</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+    <div class="modal-sheet lg-surface">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <h3 style="margin:0;font-size:16px;font-weight:900;" id="infoModalTitle">DROP · טיפה</h3>
+        <button type="button" class="icon-btn lg-btn" id="closeInfoBtn" aria-label="סגור">✕</button>
+      </div>
+      <p class="muted-note">
+        בלי פרופילים, בלי עוקבים ובלי אלגוריתם רעיל. פותחים קפסולות אנושיות אמיתיות בלחיצה אחת, מחליקים למעלה לטיפה הבאה, וגוררים את קפסולת הזכוכית התחתונה בין המסכים.
+      </p>
+      <p class="muted-note">הטיפות והלחישות נשמרות בשרת כדי שאנשים יוכלו לפתוח אותן ולהגיב. אין שם או פרופיל; הדפדפן שומר מזהה אנונימי כדי לזהות את הטיפות שלך. אפשר לדווח על טיפה פוגענית מתוך הכרטיס שלה.</p>
+      <p class="muted-note" id="infoConnNote" style="color:var(--emerald);"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const $ = id => document.getElementById(id);
+
+      // 1. Liquid Tap Ripple + Shockwave
+      document.addEventListener('pointerdown', e => {
+        const btn = e.target.closest('.lg-btn');
+        if (!btn) return;
+        const rect = btn.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height) * 0.65;
+        const r = document.createElement('span');
+        r.className = 'tap-ripple';
+        r.style.width = r.style.height = size + 'px';
+        r.style.left = (e.clientX - rect.left - size / 2) + 'px';
+        r.style.top = (e.clientY - rect.top - size / 2) + 'px';
+        btn.appendChild(r);
+        setTimeout(() => r.remove(), 580);
+      });
+
+      function spawnShockwave(x, y, color) {
+        const el = document.createElement('div');
+        el.className = 'shock-ring';
+        el.style.left = x + 'px'; el.style.top = y + 'px';
+        if (color) el.style.borderColor = color;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 580);
+      }
+
+      // 2. Particle Bloom + Audio
+      const canvas = $('fxCanvas');
+      const ctx = canvas.getContext('2d');
+      let sparks = [], rafId = null;
+      function resize() { if (canvas.width === window.innerWidth && Math.abs(canvas.height - window.innerHeight) < 120) return; canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+      window.addEventListener('resize', resize); resize();
+
+      function bloom(colors, count, cx, cy) {
+        const ox = cx !== undefined ? cx : window.innerWidth / 2;
+        const oy = cy !== undefined ? cy : window.innerHeight * 0.44;
+        for (let i = 0; i < (count || 36); i++) {
+          const a = Math.random() * Math.PI * 2;
+          const sp = 2.4 + Math.random() * 7;
+          sparks.push({ x: ox, y: oy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 1.6, r: 2.2 + Math.random() * 4.2, alpha: 1, color: colors[i % colors.length] });
+        }
+        if (!rafId) tickFx();
+      }
+      function tickFx() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        sparks = sparks.filter(s => s.alpha > 0.02);
+        for (const s of sparks) {
+          s.x += s.vx; s.y += s.vy; s.vy += 0.11; s.vx *= 0.984; s.alpha -= 0.021;
+          ctx.globalAlpha = Math.max(0, s.alpha); ctx.fillStyle = s.color;
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        if (sparks.length) rafId = requestAnimationFrame(tickFx); else rafId = null;
+      }
+
+      let soundOn = true, openedCount = 0;
+      try {
+        soundOn = localStorage.getItem('drop_sound') !== '0';
+        openedCount = Number(localStorage.getItem('drop_opened') || '0');
+        $('cityInput').value = localStorage.getItem('drop_city') || '';
+      } catch (_) {}
+
+      let audioCtx = null;
+      function tone(freq, dur, type, vol, delay) {
+        if (!soundOn) return;
+        try {
+          const C = window.AudioContext || window.webkitAudioContext;
+          if (!C) return;
+          if (!audioCtx) audioCtx = new C();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const t0 = audioCtx.currentTime + (delay || 0);
+          const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t0);
+          g.gain.setValueAtTime(0.0001, t0);
+          g.gain.exponentialRampToValueAtTime(vol || 0.07, t0 + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start(t0); o.stop(t0 + dur + 0.02);
+        } catch (_) {}
+      }
+      function playCrack(isRare) {
+        if (isRare) { tone(523.25, 0.22, 'triangle', 0.08, 0); tone(659.25, 0.26, 'sine', 0.08, 0.06); tone(987.77, 0.36, 'sine', 0.07, 0.12); }
+        else { tone(440, 0.15, 'sine', 0.07, 0); tone(659.25, 0.22, 'triangle', 0.06, 0.05); }
+      }
+      function playWarm() { tone(587.33, 0.16, 'sine', 0.08, 0); tone(880, 0.24, 'sine', 0.06, 0.06); }
+
+      let pulseTimer = null;
+      function notify(msg) {
+        const el = $('incomingPulse');
+        el.textContent = msg; el.classList.add('show');
+        clearTimeout(pulseTimer);
+        pulseTimer = setTimeout(() => el.classList.remove('show'), 3200);
+      }
+
+      const VIBES = {
+        night: { label: '🌙 מחשבת לילה', emoji: '🌙', color: '#7c7cff', glow: 'rgba(124, 124, 255, 0.5)', sparks: ['#7c7cff', '#22d3ee', '#ffffff'] },
+        win:   { label: '✨ ניצחון קטן',  emoji: '✨', color: '#34d399', glow: 'rgba(52, 211, 153, 0.48)', sparks: ['#34d399', '#f5b963', '#ffffff'] },
+        heart: { label: '❤️ לב פתוח',     emoji: '❤️', color: '#fb7185', glow: 'rgba(251, 113, 133, 0.5)', sparks: ['#fb7185', '#f5b963', '#ffe4e6'] },
+        rare:  { label: '🔥 טיפה נדירה',  emoji: '🔥', color: '#f5b963', glow: 'rgba(245, 185, 99, 0.58)', sparks: ['#f5b963', '#fb7185', '#ffffff'] }
+      };
+      const WHISPERS = ['אתה לא לבד', 'גאה בך', 'תנשום עמוק', 'איזה רגע'];
+
+      function timeAgoHe(iso) {
+        const sec = Math.max(1, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
+        if (sec < 60) return `לפני ${sec} שנ׳`;
+        const min = Math.floor(sec / 60);
+        if (min < 60) return `לפני ${min} דק׳`;
+        const hr = Math.floor(min / 60);
+        if (hr < 24) return `לפני ${hr} שע׳`;
+        return `לפני ${Math.floor(hr / 24)} ימים`;
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+      }
+
+      // 3. LIVE SUPABASE CLIENT (ZERO DUMMY DATA IN PRODUCTION)
+      let sb = null;
+      let feedQueue = [];
+      let currentSealed = null;
+      let currentOpened = null;
+      let localReactions = { felt: false, same: false, whisper: null };
+      let myDrops = [];
+      let lastKnownPulseTotal = null;
+      let lastMyDropsSignature = null;
+      let selectedVibe = 'night';
+
+      function setAura(vKey) {
+        const v = VIBES[vKey] || VIBES.night;
+        $('auraA').style.background = `radial-gradient(circle, ${v.color}, transparent 70%)`;
+      }
+
+      function renderConfigMissing() {
+        $('connDot').classList.add('warn');
+        $('connText').textContent = 'אין חיבור כרגע';
+        $('infoConnNote').textContent = 'החיבור לשרת לא זמין כרגע. נסה לרענן בעוד רגע.';
+        $('dropStage').innerHTML = `
+          <div class="sealed-card lg-surface" style="cursor:default;">
+            <div style="font-size:40px;">💧</div>
+            <div class="sealed-cta">הטיפות מחכות לחיבור</div>
+            <p class="muted-note">לא הצלחנו להתחבר לשרת. בדוק את האינטרנט ורענן את העמוד.</p>
+            <button type="button" class="next-btn lg-btn" onclick="location.reload()">רענן</button>
+          </div>
+        `;
+      }
+      async function initSupabase() {
+        const cfg = window.DROP_CONFIG || {};
+        if (!cfg.supabaseUrl || !cfg.supabaseAnonKey || !window.supabase) {
+          renderConfigMissing();
+          return;
+        }
+        sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+        const withTimeout = (promise, ms) => Promise.race([
+          promise,
+          new Promise((_, reject) => setTimeout(() => reject(new Error('TIMEOUT')), ms))
+        ]);
+        let sessData;
+        try {
+          ({ data: sessData } = await withTimeout(sb.auth.getSession(), 12000));
+          if (!sessData.session) {
+            const { error } = await withTimeout(sb.auth.signInAnonymously(), 12000);
+            if (error) throw error;
+          }
+        } catch (_) {
+          renderConfigMissing();
+          return;
+        }
+        $('connDot').classList.remove('warn');
+        $('connText').textContent = 'מחובר חי · קפסולות בזמן אמת';
+        $('infoConnNote').textContent = 'מחובר בזמן אמת ל-Supabase (RLS + Anonymous Auth).';
+        await loadFeed();
+        await loadMyDrops(true);
+        setInterval(() => { if (!document.hidden) loadMyDrops(false); }, 18000);
+      }
+
+      async function loadFeed() {
+        if (!sb) return;
+        const { data, error } = await sb.rpc('drop_get_feed', { p_limit: 12 });
+        if (error) { notify('שגיאה בטעינת טיפות'); return; }
+        feedQueue = Array.isArray(data) ? data : [];
+        currentSealed = feedQueue.shift() || null;
+        currentOpened = null;
+        localReactions = { felt: false, same: false, whisper: null };
+        renderStage();
+      }
+
+      async function advanceNext() {
+        tone(520, 0.07, 'sine', 0.05, 0);
+        currentOpened = null;
+        localReactions = { felt: false, same: false, whisper: null };
+        if (feedQueue.length > 0) {
+          currentSealed = feedQueue.shift();
+          renderStage();
+        } else {
+          await loadFeed();
+        }
+      }
+
+      function attachSwipeUp(cardEl) {
+        let startY = null, dy = 0;
+        cardEl.addEventListener('pointerdown', e => {
+          if (e.target.closest('button')) return;
+          startY = e.clientY; dy = 0; cardEl.style.transition = 'none';
+        });
+        cardEl.addEventListener('pointermove', e => {
+          if (startY === null) return;
+          dy = e.clientY - startY;
+          if (dy < 0) {
+            cardEl.style.transform = `translateY(${dy * 0.72}px) scale(${1 + dy / 1800})`;
+            cardEl.style.opacity = String(Math.max(0.35, 1 + dy / 280));
+          }
+        });
+        const end = () => {
+          if (startY === null) return;
+          startY = null;
+          if (dy < -72) {
+            cardEl.style.transition = 'transform 0.22s ease, opacity 0.2s ease';
+            cardEl.style.transform = 'translateY(-140px) scale(0.92)'; cardEl.style.opacity = '0';
+            setTimeout(advanceNext, 190);
+          } else {
+            cardEl.style.transition = 'transform 0.34s var(--spring), opacity 0.22s ease';
+            cardEl.style.transform = ''; cardEl.style.opacity = '';
+          }
+        };
+        cardEl.addEventListener('pointerup', end);
+        cardEl.addEventListener('pointercancel', end);
+      }
+
+      function renderStage(animate) {
+        $('openedCount').textContent = openedCount;
+        const stage = $('dropStage');
+        stage.classList.toggle('no-anim', animate === false);
+        if (!sb) return;
+
+        if (!currentOpened && !currentSealed) {
+          stage.innerHTML = `
+            <div class="sealed-card lg-surface" style="cursor:default;">
+              <div style="font-size:40px;">🌙</div>
+              <div class="sealed-cta">אין טיפות פעילות כרגע</div>
+              <p class="muted-note">רק טיפות שאנשים אמיתיים מעלים מופיעות כאן. שחרר את הטיפה הראשונה, או רענן כדי לבדוק אם הגיע רגע חדש.</p>
+              <div style="display:flex;gap:8px;width:100%;">
+                <button type="button" class="next-btn lg-btn" id="emptyComposeBtn" style="flex:1;">זרוק טיפה 💧</button>
+                <button type="button" class="pulse-btn lg-btn" id="refreshFeedBtn">רענן ↻</button>
+              </div>
+            </div>
+          `;
+          $('emptyComposeBtn').addEventListener('click', () => switchTab(2));
+          $('refreshFeedBtn').addEventListener('click', loadFeed);
+          return;
+        }
+
+        if (!currentOpened) {
+          const d = currentSealed;
+          const v = VIBES[d.vibe] || VIBES.night;
+          setAura(d.vibe);
+          stage.innerHTML = `
+            <div class="sealed-card lg-surface ${d.rare_remaining ? 'rare' : ''}" id="crackBtn" role="button" tabindex="0">
+              <div class="stranger-meta">
+                <span>זר מ${escapeHtml(d.city)}</span><span>·</span><span>${timeAgoHe(d.created_at)}</span>
+              </div>
+              ${d.rare_remaining ? `<div class="rare-tag">🔥 טיפה נדירה · נשארו ${d.rare_remaining} פתיחות ונעלמת</div>` : ''}
+              <div class="orb-stage">
+                <div class="orb-ring"></div><div class="orb-ring r2"></div>
+                <div class="capsule-orb" style="--orb-color:${v.color};--orb-glow:${v.glow};">
+                  <span class="capsule-emoji">${v.emoji}</span>
+                </div>
+              </div>
+              <div class="sealed-cta">הקש כדי לפתוח את הטיפה</div>
+              <div class="sealed-hint">${v.label} · מחכה לך עכשיו</div>
+            </div>
+          `;
+          let opening = false;
+          const openIt = async ev => {
+            if (opening) return;
+            opening = true;
+            const rect = $('crackBtn').getBoundingClientRect();
+            const cx = ev && ev.clientX ? ev.clientX : rect.left + rect.width / 2;
+            const cy = ev && ev.clientY ? ev.clientY : rect.top + rect.height / 2;
+            const { data, error } = await sb.rpc('drop_open', { p_drop_id: d.id });
+            if (error || !data) {
+              notify('הטיפה הזו כבר נעלמה — עוברים לבאה');
+              await advanceNext();
+              return;
+            }
+            currentOpened = data;
+            openedCount += 1;
+            try { localStorage.setItem('drop_opened', String(openedCount)); } catch (_) {}
+            const pill = $('openedPill');
+            pill.classList.remove('pop'); void pill.offsetWidth; pill.classList.add('pop');
+            spawnShockwave(cx, cy, v.color);
+            playCrack(Boolean(d.rare_remaining));
+            bloom(v.sparks, d.rare_remaining ? 50 : 34, cx, cy);
+            renderStage();
+          };
+          $('crackBtn').addEventListener('click', openIt);
+          $('crackBtn').addEventListener('keydown', ev => {
+            if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openIt(ev); }
+          });
+          return;
+        }
+
+        const d = currentOpened;
+        const v = VIBES[d.vibe] || VIBES.night;
+        setAura(d.vibe);
+
+        stage.innerHTML = `
+          <article class="opened-card lg-surface ${d.vibe === 'rare' ? 'rare' : ''}" id="openedCard">
+            <div class="opened-top stagger-1">
+              <span class="vibe-badge">${v.label}</span>
+              <span style="font-size:12px;color:var(--text-2);font-weight:700;">${escapeHtml(d.city)} · ${timeAgoHe(d.created_at)}</span>
+            </div>
+            <p class="drop-text stagger-1">"${escapeHtml(d.body)}"</p>
+            <div class="sync-line stagger-2">
+              <span>⚡ ${d.felt_count + d.same_count} אנשים הרגישו את הרגע הזה</span>
+              <button type="button" class="whisper-chip lg-btn" id="reportDropBtn" style="padding:3px 8px;font-size:11px;">דווח</button>
+            </div>
+            <div class="pulse-row stagger-2">
+              <button type="button" class="pulse-btn lg-btn ${localReactions.felt ? 'felt' : ''}" id="feltBtn">
+                <span>❤️</span><span>מרגיש אותך</span><span style="opacity:0.8;">${d.felt_count}</span>
+              </button>
+              <button type="button" class="pulse-btn lg-btn ${localReactions.same ? 'same' : ''}" id="sameBtn">
+                <span>⚡</span><span>קרה לי</span><span style="opacity:0.8;">${d.same_count}</span>
+              </button>
+            </div>
+            <div class="stagger-3">
+              <div style="font-size:11.5px;color:var(--text-3);font-weight:700;margin-bottom:7px;">שלח לחישה חמה בלחיצה אחת:</div>
+              <div class="whisper-strip">
+                ${WHISPERS.map(w => `
+                  <button type="button" class="whisper-chip lg-btn ${localReactions.whisper === w ? 'sent' : ''}" data-w="${w}">
+                    ${localReactions.whisper === w ? '✓ ' : ''}${w}
+                  </button>
+                `).join('')}
+                <button type="button" class="whisper-chip lg-btn" id="openCustomWhisperBtn">✏️ משפט משלך</button>
+              </div>
+            </div>
+            <button type="button" class="next-btn lg-btn stagger-4" id="nextDropBtn">הטיפה הבאה 💧</button>
+            <div class="swipe-hint stagger-4">או החלק למעלה על הכרטיס ↑</div>
+          </article>
+        `;
+
+        attachSwipeUp($('openedCard'));
+
+        $('feltBtn').addEventListener('click', async e => {
+          const { data, error } = await sb.rpc('drop_react', { p_drop_id: d.id, p_type: 'felt' });
+          if (error || !data) return;
+          localReactions.felt = data.active;
+          currentOpened.felt_count = data.felt_count;
+          currentOpened.same_count = data.same_count;
+          if (data.active) { playWarm(); bloom(['#fb7185', '#f5b963', '#ffffff'], 24, e.clientX, e.clientY); }
+          renderStage(false);
+        });
+
+        $('sameBtn').addEventListener('click', async e => {
+          const { data, error } = await sb.rpc('drop_react', { p_drop_id: d.id, p_type: 'same' });
+          if (error || !data) return;
+          localReactions.same = data.active;
+          currentOpened.felt_count = data.felt_count;
+          currentOpened.same_count = data.same_count;
+          if (data.active) { playWarm(); bloom(['#22d3ee', '#7c7cff', '#ffffff'], 24, e.clientX, e.clientY); }
+          renderStage(false);
+        });
+
+        stage.querySelectorAll('[data-w]').forEach(btn => {
+          btn.addEventListener('click', async e => {
+            const w = btn.getAttribute('data-w');
+            const city = ($('cityInput').value || '').trim() || 'ישראל';
+            const { error } = await sb.rpc('drop_whisper', { p_drop_id: d.id, p_message: w, p_city: city });
+            if (error) { notify('הגעת למגבלת השליחה הרגעית'); return; }
+            localReactions.whisper = w;
+            playWarm(); bloom(['#f5b963', '#34d399'], 22, e.clientX, e.clientY);
+            notify(`נשלח לזר מ${d.city}: "${w}" ✨`);
+            renderStage(false);
+          });
+        });
+
+        $('openCustomWhisperBtn').addEventListener('click', () => {
+          $('customWhisperInput').value = '';
+          $('whisperModal').classList.add('open');
+        });
+
+        $('reportDropBtn').addEventListener('click', async () => {
+          await sb.rpc('drop_report', { p_drop_id: d.id });
+          notify('הדיווח נרשם והטיפה הוסתרה');
+          await advanceNext();
+        });
+
+        $('nextDropBtn').addEventListener('click', advanceNext);
+      }
+
+      $('sendCustomWhisperBtn').addEventListener('click', async () => {
+        const val = $('customWhisperInput').value.trim();
+        if (!sb || !currentOpened || val.length < 2) { notify('כתוב לפחות מילה אחת ✨'); return; }
+        const city = ($('cityInput').value || '').trim() || 'ישראל';
+        const { error } = await sb.rpc('drop_whisper', { p_drop_id: currentOpened.id, p_message: val, p_city: city });
+        if (error) { notify('לא ניתן לשלוח כרגע'); return; }
+        localReactions.whisper = val;
+        $('whisperModal').classList.remove('open');
+        playWarm(); bloom(['#f5b963', '#34d399', '#ffffff'], 28);
+        notify(`נשלח לזר מ${currentOpened.city}: "${val}" ✨`);
+        renderStage(false);
+      });
+      $('closeWhisperBtn').addEventListener('click', () => $('whisperModal').classList.remove('open'));
+      $('whisperModal').addEventListener('click', e => { if (e.target === $('whisperModal')) $('whisperModal').classList.remove('open'); });
+
+      // 4. MY DROPS & LIVE POLLING FOR INCOMING WARMTH
+      async function loadMyDrops(silent) {
+        if (!sb) return;
+        const { data, error } = await sb.rpc('drop_get_mine');
+        if (error || !Array.isArray(data)) return;
+        myDrops = data;
+        const totalNow = myDrops.reduce((acc, d) => acc + d.felt_count + d.same_count + (d.whispers ? d.whispers.length : 0), 0);
+        if (!silent && lastKnownPulseTotal !== null && totalNow > lastKnownPulseTotal) {
+          playWarm(); bloom(['#f5b963', '#fb7185'], 26);
+          notify('✨ מישהו הרגיש עכשיו את הטיפה שלך!');
+        }
+        lastKnownPulseTotal = totalNow;
+        const signature = JSON.stringify(myDrops);
+        if (signature === lastMyDropsSignature) return;
+        const firstRender = lastMyDropsSignature === null;
+        lastMyDropsSignature = signature;
+        renderMyDrops(firstRender);
+      }
+
+      function renderMyDrops(animate) {
+        const box = $('myDropsContainer');
+        box.classList.toggle('no-anim', animate === false);
+        if (!sb) {
+          box.innerHTML = `<div class="sealed-card lg-surface" style="cursor:default;"><p class="muted-note">התחבר ל-Supabase כדי לראות את הטיפות שלך ואת הדופק החוזר.</p></div>`;
+          return;
+        }
+        if (!myDrops.length) {
+          box.innerHTML = `
+            <div class="sealed-card lg-surface" style="cursor:default;padding:30px 20px;">
+              <div style="font-size:38px;">💧</div>
+              <div class="sealed-cta">עוד לא שחררת טיפה</div>
+              <p class="muted-note">זרוק משפט אחד אמיתי לשמיים, וכאן תראה בזמן אמת מי הרגיש אותך ומה שלחו לך.</p>
+              <button type="button" class="next-btn lg-btn" id="goComposeBtn">שחרר את הטיפה הראשונה שלך</button>
+            </div>
+          `;
+          $('goComposeBtn').addEventListener('click', () => switchTab(2));
+          return;
+        }
+        box.innerHTML = myDrops.map(d => {
+          const v = VIBES[d.vibe] || VIBES.night;
+          return `
+            <div class="my-drop-card lg-surface">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="vibe-badge">${v.label}</span>
+                <span style="font-size:11px;color:var(--text-3);">${timeAgoHe(d.created_at)}</span>
+              </div>
+              <div class="my-drop-text">"${escapeHtml(d.body)}"</div>
+              <div class="my-drop-stats">
+                <span class="mini-tag">👁️ ${d.open_count} פתחו</span>
+                <span class="mini-tag">❤️ ${d.felt_count}</span>
+                <span class="mini-tag">⚡ ${d.same_count}</span>
+              </div>
+              ${(d.whispers || []).map(w => `<div class="whisper-received">💬 זר מ${escapeHtml(w.city)}: "${escapeHtml(w.message)}"</div>`).join('')}
+            </div>
+          `;
+        }).join('');
+      }
+
+      $('dropInput').addEventListener('input', () => { $('charCount').textContent = `${$('dropInput').value.length}/125`; });
+      $('vibePicker').querySelectorAll('[data-vibe]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedVibe = btn.getAttribute('data-vibe');
+          $('vibePicker').querySelectorAll('[data-vibe]').forEach(b => b.classList.toggle('selected', b === btn));
+          setAura(selectedVibe);
+          tone(500, 0.06, 'sine', 0.05, 0);
+        });
+      });
+
+      $('releaseDropBtn').addEventListener('click', async () => {
+        if (!sb) { notify('יש לחבר את config.js ל-Supabase קודם'); return; }
+        const body = $('dropInput').value.trim();
+        const city = ($('cityInput').value || '').trim() || 'ישראל';
+        if (body.length < 5) { notify('כתוב לפחות 5 תווים אמיתיים 💧'); return; }
+        try { localStorage.setItem('drop_city', city); } catch (_) {}
+        $('releaseDropBtn').disabled = true;
+        const { error } = await sb.rpc('drop_create', { p_body: body, p_vibe: selectedVibe, p_city: city });
+        $('releaseDropBtn').disabled = false;
+        if (error) { notify(error.message.includes('RATE_LIMIT') ? 'אפשר לשחרר עד 3 טיפות בדקה — נסה שוב בעוד רגע' : 'שגיאה בשליחה'); return; }
+
+        $('composeCard').classList.add('launching');
+        playCrack(true);
+        bloom(['#f5b963', '#7c7cff', '#22d3ee', '#ffffff'], 50);
+        setTimeout(async () => {
+          $('composeCard').classList.remove('launching');
+          $('dropInput').value = '';
+          $('charCount').textContent = '0/125';
+          notify('הטיפה שלך שוחררה לשמיים 💧');
+          await loadMyDrops(true);
+          switchTab(1);
+        }, 420);
+      });
+
+      // 5. 60FPS DRAGGABLE APPLE LIQUID GLASS 3-TAB DOCK
+      const dock = $('liquidDock'), pill = $('dockPill');
+      const dockBtns = Array.from(dock.querySelectorAll('.dock-btn'));
+      const tabNames = ['drops', 'mine', 'compose'];
+      let activeIdx = 0, isDraggingDock = false, dragMoved = false, dragStartX = 0;
+
+      function getSlotMetrics(idx) {
+        const dr = dock.getBoundingClientRect(), br = dockBtns[idx].getBoundingClientRect();
+        return { left: br.left - dr.left - 5, width: br.width };
+      }
+      function snapPillTo(idx, sx, sy) {
+        const m = getSlotMetrics(idx);
+        pill.style.width = m.width + 'px';
+        pill.style.transform = `translate3d(${m.left}px, 0, 0) scale(${sx || 1}, ${sy || 1})`;
+      }
+      function switchTab(idx, silent) {
+        activeIdx = Math.max(0, Math.min(2, idx));
+        dockBtns.forEach((b, i) => b.classList.toggle('active', i === activeIdx));
+        snapPillTo(activeIdx, 1, 1);
+        document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === `view-${tabNames[activeIdx]}`));
+        if (!silent) tone(440 + activeIdx * 60, 0.06, 'sine', 0.045, 0);
+        if (activeIdx === 1) loadMyDrops(true);
+      }
+
+      dock.addEventListener('pointerdown', e => {
+        isDraggingDock = true; dragMoved = false; dragStartX = e.clientX;
+        dock.setPointerCapture(e.pointerId);
+      });
+      dock.addEventListener('pointermove', e => {
+        if (!isDraggingDock) return;
+        if (Math.abs(e.clientX - dragStartX) > 6) { dragMoved = true; pill.classList.add('dragging'); }
+        if (!dragMoved) return;
+        const dr = dock.getBoundingClientRect();
+        const pw = dockBtns[0].getBoundingClientRect().width;
+        const minX = 0, maxX = dr.width - 10 - pw;
+        let tx = (e.clientX - dr.left - 5) - pw / 2;
+        if (tx < minX) tx = minX + (tx - minX) * 0.22;
+        if (tx > maxX) tx = maxX + (tx - maxX) * 0.22;
+        pill.style.width = pw + 'px';
+        pill.style.transform = `translate3d(${tx}px, 0, 0) scale(1.06, 1.05)`;
+      });
+      function endDockDrag(e) {
+        if (!isDraggingDock) return;
+        isDraggingDock = false; pill.classList.remove('dragging');
+        // Pointer capture can steal the button click, so resolve taps here too.
+        let bestIdx = activeIdx, bestDist = Infinity;
+        dockBtns.forEach((btn, i) => {
+          const r = btn.getBoundingClientRect();
+          const d = Math.abs(e.clientX - (r.left + r.width / 2));
+          if (d < bestDist) { bestDist = d; bestIdx = i; }
+        });
+        switchTab(bestIdx, false);
+      }
+      dock.addEventListener('pointerup', endDockDrag);
+      dock.addEventListener('pointercancel', endDockDrag);
+      dockBtns.forEach((btn, i) => btn.addEventListener('click', () => { if (!dragMoved) switchTab(i, false); }));
+      window.addEventListener('resize', () => snapPillTo(activeIdx, 1, 1));
+
+      function updateSoundBtn() { $('soundBtn').style.opacity = soundOn ? '1' : '0.4'; }
+      $('soundBtn').addEventListener('click', () => {
+        soundOn = !soundOn;
+        try { localStorage.setItem('drop_sound', soundOn ? '1' : '0'); } catch (_) {}
+        document.addEventListener('keydown', ev => {
+        if (ev.key === 'Escape') {
+          $('whisperModal').classList.remove('open');
+          $('infoModal').classList.remove('open');
+        }
+      });
+
+      updateSoundBtn();
+        if (soundOn) playWarm();
+      });
+      $('infoBtn').addEventListener('click', () => $('infoModal').classList.add('open'));
+      $('closeInfoBtn').addEventListener('click', () => $('infoModal').classList.remove('open'));
+      $('infoModal').addEventListener('click', e => { if (e.target === $('infoModal')) $('infoModal').classList.remove('open'); });
+
+      document.addEventListener('keydown', ev => {
+        if (ev.key === 'Escape') {
+          $('whisperModal').classList.remove('open');
+          $('infoModal').classList.remove('open');
+        }
+      });
+
+      updateSoundBtn();
+      requestAnimationFrame(() => snapPillTo(0, 1, 1));
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistration().then(reg => {
+          if (reg) navigator.serviceWorker.register('./sw.js').catch(() => {});
+        }).catch(() => {});
+      }
+      initSupabase();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://es100e100-design.github.io/sitemap.xml
